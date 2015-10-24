@@ -1,9 +1,17 @@
-# transwrap (WIP)
+# transwarp (WIP)
 
 ORM/ODM for Node.js.
 
 
 ## Database
+
+```js
+const db = new Database({ driver, dialect, dsn })
+
+db.select('name, age').find()
+
+db.where('name = ?', 'Spock').find()
+```
 
 ## Model
 
