@@ -20,7 +20,7 @@ db.select('id', 'name', 'age')
   .sort('id')
   .from('users')
   .find()
-// => SELECT * FROM users WHERE age > 20 ORDER BY id DESC LIMIT 20 OFFSET 20;
+// => SELECT id, name, age FROM users WHERE age > 20 ORDER BY id DESC LIMIT 20 OFFSET 20;
 ```
 
 ## Model
