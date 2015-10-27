@@ -8,9 +8,14 @@ ORM/ODM for Node.js.
 ```js
 const db = new Database({ driver, dialect, dsn })
 
-db.select('name, age').find()
+db.select('name', 'age').from('users').find()
+// => SELECT name, age FROM users;
 
-db.where('name = ?', 'Spock').find()
+db.from('users').where('name', 'Spock').find()
+// => SELECT * FROM users WHERE name = 'Spock';
+
+db.select('id', 'name', 'age').where('age', '>', 20).limit(20).skip(10).sort('id').from('users').find()
+// => SELECT * FROM users WHERE age > 20 ORDER BY id DESC LIMIT 20 OFFSET 20;
 ```
 
 ## Model
