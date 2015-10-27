@@ -21,6 +21,12 @@ db.select('id', 'name', 'age')
   .from('users')
   .find()
 // => SELECT id, name, age FROM users WHERE age > 20 ORDER BY id DESC LIMIT 20 OFFSET 20;
+
+db.from('users')
+  .in('id', [1, 2, 3])
+  .notin('id', [4, 5, 6])
+  .find()
+// => SELECT * FROM users WHERE id IN (1, 2, 3) AND id NOT IN (4, 5, 6)
 ```
 
 ## Model
