@@ -14,7 +14,12 @@ db.select('name', 'age').from('users').find()
 db.from('users').where('name', 'Spock').find()
 // => SELECT * FROM users WHERE name = 'Spock';
 
-db.select('id', 'name', 'age').where('age', '>', 20).limit(20).skip(10).sort('id').from('users').find()
+db.select('id', 'name', 'age')
+  .where('age', '>', 20)
+  .limit(20).skip(10)
+  .sort('id')
+  .from('users')
+  .find()
 // => SELECT * FROM users WHERE age > 20 ORDER BY id DESC LIMIT 20 OFFSET 20;
 ```
 
