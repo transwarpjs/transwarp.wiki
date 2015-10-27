@@ -26,7 +26,8 @@ db.from('users')
   .in('id', [1, 2, 3])
   .notin('id', [4, 5, 6])
   .find()
-// => SELECT * FROM users WHERE id IN (1, 2, 3) AND id NOT IN (4, 5, 6)
+// => SELECT * FROM users WHERE id IN (1, 2, 3) AND id NOT IN (4, 5, 6);
+
 ```
 
 ## Model
